@@ -87,3 +87,44 @@
     translate: -50% 0;
   }
 }
+
+/* Celular: as faixas de baixo do hero sobem até a primeira tela e passam por cima do jaleco da Dra. Camila,
+   dando movimento à entrada. Só deslocam o desenho (translate): o fluxo da página não muda. O fundo some
+   porque, por cima da foto, a metade colorida cortaria o jaleco. */
+@media (max-width: 760px) {
+  .faixas--topo {
+    /* sobe o bastante para a faixa de baixo terminar no pé da primeira tela (as faixas ocupam até ~68% da altura
+       do bloco: 46% de topo + a altura dela) */
+    translate: 0 calc(clamp(280px, 32vw, 460px) * -0.68 + 15px);
+    /* o Sobre sobe junto, para continuar começando embaixo das faixas (sem faixa de hero aparecendo entre os dois) */
+    margin-bottom: calc(clamp(280px, 32vw, 460px) * -1.18 + 15px);
+    background: none;
+  }
+
+  /* na entrada, faixas claras (champanhe e creme, texto café) e letra menor: acompanham a foto em vez de
+     disputar com o nome. No desktop elas continuam como no kit (café e creme). */
+  .faixas--topo .faixa {
+    padding-block: 9px;
+    border-block-width: 2px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--cor-tinta) 10%, transparent);
+  }
+
+  /* a de cima desce para perto da de baixo: as duas inclinações abrem um vão grande à direita */
+  .faixas--topo .faixa--tinta {
+    top: 31%;
+    background: var(--cor-destaque);
+    color: var(--cor-tinta);
+  }
+
+  .faixas--topo .faixa--papel {
+    background: var(--cor-papel);
+  }
+
+  .faixas--topo .faixa__item {
+    font-size: 2rem;
+  }
+
+  .faixas--topo .faixa__bola {
+    background: var(--cor-acento-texto);
+  }
+}

@@ -109,8 +109,10 @@
    O botão de agendar fica só na nav (um só na entrada). */
 @media (max-width: 760px) {
   /* a foto mais para a esquerda (corta o cabelo dela na borda) para o texto respirar */
+  /* a foto sobe um pouco do pé para mostrar mais do jaleco acima das faixas */
   .hero__foto {
     left: -30vw;
+    bottom: 22px;
     height: min(60svh, 140vw);
   }
 
