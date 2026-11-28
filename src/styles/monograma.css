@@ -1,0 +1,24 @@
+/* O monograma "CB" com o dente, em currentColor: dourado na nav, na abertura e no fecho. */
+.monograma {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.monograma text {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 74px;
+  fill: currentColor;
+}
+
+.monograma__b {
+  font-size: 74px;
+}
+
+.monograma__dente {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}

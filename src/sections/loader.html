@@ -1,0 +1,15 @@
+<!-- Abertura (src/motion/loader.js): cada parte do desenho com data-passo entra na ordem, do jeito de data-jeito
+     (sobe, estala, cai ou desce), e a legenda troca para o <span> de mesmo número. Aqui o desenho é o monograma
+     da Dra. Camila: o dente, o C, o B e o filete champanhe. -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__box">
+    <svg class="monograma monograma--abertura" viewBox="0 0 150 104" role="img">
+      <path class="monograma__dente" data-passo="1" data-jeito="sobe" d="M108 14c-6 0-10 5-10 12 0 7 2 12 3.5 19 1.2 6 2.4 12 6 12 3.4 0 3.6-7 4.8-12 .9-3.6 2.2-4.8 4.7-4.8s3.8 1.2 4.7 4.8c1.2 5 1.4 12 4.8 12 3.6 0 4.8-6 6-12 1.5-7 3.5-12 3.5-19 0-7-4-12-10-12-3.6 0-6 2.4-9 2.4s-5.4-2.4-9-2.4z" />
+      <text class="monograma__c" data-passo="2" data-jeito="estala" x="6" y="66">C</text>
+      <text class="monograma__b" data-passo="3" data-jeito="estala" x="44" y="66">B</text>
+      <path class="loader__filete" data-passo="4" data-jeito="desce" d="M18 92h114" />
+    </svg>
+    <p class="loader__passo rotulo" aria-live="polite"><span>Cuidando de cada detalhe…</span><span>Respeitando a sua beleza…</span><span>Com ciência e delicadeza…</span><span>Boas-vindas.</span></p>
+  </div>
+  <svg class="loader__onda" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0h1440v40c-120 50-240 70-360 50S840 20 720 40 480 110 360 100 120 30 0 60z" /></svg>
+</div>

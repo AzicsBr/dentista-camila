@@ -1,0 +1,39 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--cor-fria);
+  color: var(--cor-acento);
+}
+
+.loader__box {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+}
+
+.monograma--abertura {
+  width: min(48vw, 220px);
+}
+
+.loader__filete {
+  stroke: var(--cor-destaque);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.loader__passo {
+  color: var(--cor-destaque);
+  min-height: 1.4em;
+}
+
+.loader__onda {
+  position: absolute;
+  top: calc(100% - 1px); /* 1 px por baixo da caixa: sem fresta na subida */
+  left: 0;
+  width: 100%;
+  height: clamp(50px, 8vw, 120px);
+  fill: var(--cor-fria);
+}

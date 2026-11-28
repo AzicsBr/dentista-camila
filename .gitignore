@@ -1,0 +1,7 @@
+node_modules/
+dist/
+_teste/
+.superpowers/
+
+# guia do kit: só na máquina local (o repositório pode ser público)
+CLAUDE.md

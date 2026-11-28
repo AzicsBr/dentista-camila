@@ -1,0 +1,119 @@
+.avaliacoes {
+  position: relative;
+  z-index: 2;
+  padding: clamp(90px, 12vw, 170px) 0 clamp(140px, 14vw, 220px);
+  background: var(--cor-hero);
+  overflow-x: clip;
+}
+
+.avaliacoes__topo {
+  padding-inline: max(var(--margem), calc(50% - 620px));
+}
+
+.avaliacoes__exemplo {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--cor-tinta) 30%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--cor-tinta);
+}
+
+.avaliacoes__topo h2 {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: clamp(42px, 5.5vw, 84px);
+  line-height: 0.98;
+}
+
+.avaliacoes__topo h2 em {
+  color: var(--cor-acento-texto);
+}
+
+/* o trilho rola de lado por dentro (scroll-snap); a página nunca */
+.avaliacoes__trilho {
+  display: flex;
+  gap: 18px;
+  margin-top: clamp(36px, 5vw, 64px);
+  padding: 20px max(var(--margem), calc(50% - 620px)) 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--margem), calc(50% - 620px));
+  scrollbar-width: none;
+}
+
+.avaliacoes__trilho::-webkit-scrollbar {
+  display: none;
+}
+
+.avaliacoes__trilho.pode-arrastar {
+  cursor: grab;
+}
+
+.avaliacoes__trilho.arrastando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.avaliacao {
+  flex: none;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  width: 360px;
+  padding: 30px 28px;
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  box-shadow: var(--sombra-caixa);
+  scroll-snap-align: start;
+}
+
+.avaliacao__estrelas {
+  color: var(--cor-acento);
+  letter-spacing: 0.2em;
+  font-size: 16px;
+}
+
+.avaliacao blockquote {
+  margin: 0;
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.avaliacao__nome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.avaliacao__nome span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--cor-hero);
+  font-family: var(--ff-display);
+  font-size: 19px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+  .avaliacao {
+    width: 82vw;
+    padding: 26px 22px;
+  }
+
+  .avaliacao blockquote {
+    font-size: 21px;
+  }
+}

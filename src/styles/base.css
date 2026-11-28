@@ -1,0 +1,161 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  background: var(--cor-hero);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff-texto);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--cor-tinta);
+  background: var(--cor-hero);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.carregando {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--cor-acento);
+  color: var(--cor-tinta);
+  font-family: var(--ff-texto);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--sombra-caixa);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .botao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px color-mix(in srgb, var(--cor-tinta) 18%, transparent);
+  }
+}
+
+.botao:active {
+  transform: translateY(1px);
+}
+
+.botao--tinta {
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+
+.botao--papel {
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+}
+
+.botao--acento {
+  background: var(--cor-acento);
+  color: var(--cor-tinta);
+}
+
+/* contorno fino: sobre fundo claro, sem sombra */
+.botao--linha {
+  background: transparent;
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .botao--linha:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    box-shadow: none;
+  }
+}
+
+/* rótulo: Jost em caixa alta espaçada, como o "CIRURGIÃ DENTISTA" do monograma */
+.rotulo {
+  font-family: var(--ff-texto);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important; /* 0,01 ms faria toda propriedade virar transição, e o fit mediria a palavra no tamanho antigo */
+  }
+}
+
+/* só para leitor de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cardapio :focus-visible {
+  outline-color: var(--cor-destaque);
+}

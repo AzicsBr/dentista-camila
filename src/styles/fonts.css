@@ -1,0 +1,10 @@
+/* Os @import vêm antes de qualquer regra: depois de um @font-face o navegador ignora todos.
+   Cormorant Garamond nos títulos e palavras gigantes; Jost nos textos, botões e rótulos.
+   Use os arquivos por peso (400.css), que declaram o unicode-range de cada recorte: os arquivos latin-400.css não
+   declaram, e o latin-ext importado depois tomava o lugar do latin (o "Ã" saía montado de duas peças). */
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/jost/300.css';
+@import '@fontsource/jost/400.css';
+@import '@fontsource/jost/500.css';

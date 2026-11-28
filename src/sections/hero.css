@@ -1,0 +1,193 @@
+/* Hero: a foto à esquerda (espelhada, ela olha para o texto) e o nome à direita.
+   O palco tem a altura da tela; o hero.js o prende por uma tela enquanto foto e texto se afastam. */
+.hero {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  min-height: 560px;
+  /* fundo com profundidade: creme claro no alto, nude só no pé e atrás dela, uma luz no canto do texto e um grão
+     bem leve para não parecer chapado. O pé (--hero-pe) é a cor que as faixas usam na metade de cima. */
+  --hero-pe: color-mix(in srgb, var(--cor-hero) 70%, var(--cor-papel));
+  background:
+    var(--grao),
+    radial-gradient(70% 45% at 85% 12%, color-mix(in srgb, white 70%, transparent), transparent 70%),
+    radial-gradient(80% 60% at 20% 95%, color-mix(in srgb, var(--cor-hero) 80%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cor-papel) 85%, var(--cor-hero)) 0%, var(--hero-pe) 100%);
+}
+
+/* arco champanhe atrás dela, com um fio dourado: dá um plano de fundo sem cor chapada. Sai junto com a foto. */
+.hero__lado-foto::before {
+  content: '';
+  position: absolute;
+  left: max(4vw, calc(50% - 640px));
+  bottom: 0;
+  width: min(36vw, 520px);
+  height: min(82svh, 860px);
+  border: 1px solid color-mix(in srgb, var(--cor-acento) 45%, transparent);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-destaque) 38%, transparent), color-mix(in srgb, var(--cor-papel) 20%, transparent) 75%);
+}
+
+.hero__palco {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* camada da saída: ocupa o palco e leva a foto junto (o desfoque vai aqui; a sombra fica na foto) */
+.hero__lado-foto {
+  position: absolute;
+  inset: 0;
+  will-change: transform, filter;
+}
+
+.hero__foto {
+  position: absolute;
+  left: max(0px, calc(50% - 720px));
+  bottom: 0;
+  height: min(94svh, 1000px);
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 24px 40px var(--cor-sombra));
+}
+
+/* centrado sem translate (o GSAP converteria o translate do CSS em px fixos) */
+.hero__texto {
+  position: absolute;
+  top: 0;
+  bottom: 4svh;
+  right: max(var(--margem), calc(50% - 680px));
+  width: min(44vw, 560px);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  will-change: transform, filter;
+}
+
+.hero__rotulo {
+  font-size: 13px;
+  color: color-mix(in srgb, var(--cor-tinta) 80%, transparent);
+}
+
+.hero__nome {
+  display: grid;
+  font-family: var(--ff-display);
+  font-weight: 500;
+  line-height: 0.92;
+  color: var(--cor-tinta);
+}
+
+.hero__linha {
+  display: block;
+}
+
+.hero__dra {
+  font-style: italic;
+  font-size: clamp(30px, 3.2vw, 48px);
+  color: var(--cor-acento-texto);
+}
+
+.hero__camila {
+  font-size: clamp(88px, 10vw, 164px);
+  letter-spacing: -0.01em;
+}
+
+.hero__sobrenome {
+  font-size: clamp(42px, 4.6vw, 76px);
+}
+
+.hero__frase {
+  max-width: 28ch;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.45;
+}
+
+/* celular: o texto numa coluna à direita no alto e a foto grande presa à base, à esquerda.
+   O botão de agendar fica só na nav (um só na entrada). */
+@media (max-width: 760px) {
+  /* a foto mais para a esquerda (corta o cabelo dela na borda) para o texto respirar */
+  .hero__foto {
+    left: -30vw;
+    height: min(60svh, 140vw);
+  }
+
+  .hero__lado-foto::before {
+    left: -6vw;
+    width: 62vw;
+    height: 54svh;
+  }
+
+  /* o texto ocupa a largura toda, centrado, no alto; a foto fica embaixo, sem disputar com o nome */
+  .hero__texto {
+    top: calc(var(--nav-h) + 2svh);
+    bottom: auto;
+    left: var(--margem);
+    right: var(--margem);
+    width: auto;
+    align-content: start;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .hero__rotulo {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__nome {
+    justify-items: center;
+    line-height: 0.88;
+  }
+
+  .hero__dra {
+    font-size: 26px;
+  }
+
+  .hero__camila {
+    font-size: 25vw;
+  }
+
+  .hero__sobrenome {
+    font-size: 12.4vw;
+  }
+
+  .hero__frase {
+    font-size: 17px;
+    line-height: 1.45;
+    max-width: 30ch;
+  }
+}
+
+/* Brilho (como no Minastra): um reflexo champanhe atravessa "Camila Costa Borba" da esquerda para a direita a cada
+   5 s. É um degradê recortado no texto; a passada dura 1,2 s e o resto do ciclo fica parado. Começa depois da
+   entrada; com "reduzir movimento", não existe. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__camila,
+  .hero__sobrenome {
+    background-image: linear-gradient(105deg, var(--cor-tinta) 42%, var(--cor-destaque) 50%, var(--cor-tinta) 58%);
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brilho-nome 5s ease-in-out 1.8s infinite;
+  }
+
+  .hero__sobrenome {
+    animation-delay: 1.95s;
+  }
+}
+
+@keyframes brilho-nome {
+  0% {
+    background-position: 100% 0;
+  }
+  24%,
+  100% {
+    background-position: 0% 0;
+  }
+}

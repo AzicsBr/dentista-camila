@@ -1,0 +1,41 @@
+/* Cores em papéis, nunca pelo nome: trocar a paleta é mudar só este bloco (e a cor de fundo do <head> do index.html).
+   Paleta "camila": nude, creme, cacau e o dourado do monograma.
+   Contraste: o hero e o papel são claros, então o texto sobre eles é --cor-tinta. Texto creme (--cor-papel) só sobre
+   --cor-fria e --cor-tinta. Sobre --cor-quente e --cor-acento, texto --cor-tinta.
+   Sem sombra dura: --sombra é none e as caixas têm sombra suave. */
+:root {
+  --cor-hero: #e9d5c8;     /* nude rosado: hero, fecho, avaliações */
+  --cor-papel: #faf5ef;    /* creme: fundo claro, cards, ficha */
+  --cor-tinta: #2a211c;    /* café quase preto: texto, botão escuro */
+  --cor-fria: #3b2a24;     /* cacau: abertura, tratamentos */
+  --cor-quente: #c99a8b;   /* rosé: mural de resultados */
+  --cor-acento: #b8955a;   /* dourado do monograma: botão, detalhes, traço da abertura */
+  --cor-destaque: #e8d3a8; /* champanhe: brilhos e fios */
+  --cor-acento-texto: #8a6a35; /* dourado escuro: texto dourado sobre fundo claro (contraste ≥ 4,5:1 no creme) */
+  /* sombra projetada das fotos: o café bem diluído */
+  --cor-sombra: color-mix(in srgb, var(--cor-tinta) 22%, transparent);
+
+  --ff-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --ff-texto: 'Jost', system-ui, sans-serif;
+
+  --sombra: none;
+  --sombra-caixa: 0 10px 30px color-mix(in srgb, var(--cor-tinta) 12%, transparent);
+
+  /* grão de papel, bem leve, para os fundos não ficarem chapados (ruído em SVG, sem arquivo) */
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grao-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.98 0 0 0 0 0.94 0 0 0 0 0.88 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --raio: 22px;
+  --borda: 0px;
+  --margem: clamp(16px, 3vw, 44px);
+  --nav-h: 88px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --nav-h: 68px;
+    --raio: 16px;
+  }
+}

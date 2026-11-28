@@ -1,0 +1,24 @@
+<!-- Hero (src/motion/hero.js): foto da Dra. Camila de um lado, nome do outro. Ao rolar, o palco fica preso por uma
+     tela e os dois se afastam desfocando, enquanto a seção seguinte sobe por cima.
+     A entrada anima os elementos de dentro (.hero__foto e as linhas); a saída anima as camadas de fora
+     (.hero__lado-foto e .hero__texto), para as duas nunca disputarem a mesma propriedade.
+     O botão de agendar fica só na nav: um só na entrada. -->
+<section class="hero" id="topo">
+  <div class="hero__palco">
+    <div class="hero__lado-foto">
+      <picture>
+        <source srcset="/img/camila.avif" type="image/avif" />
+        <img class="hero__foto" src="/img/camila.webp" alt="Dra. Camila Costa Borba segurando um modelo anatômico da face" width="1122" height="1402" fetchpriority="high" />
+      </picture>
+    </div>
+    <div class="hero__texto">
+      <p class="hero__rotulo rotulo"><span>Cirurgiã-dentista</span><span class="hero__ponto" aria-hidden="true"> · </span><span>Harmonização orofacial</span></p>
+      <h1 class="hero__nome">
+        <span class="hero__linha hero__dra">Dra.</span>
+        <span class="hero__linha hero__camila">Camila</span>
+        <span class="hero__linha hero__sobrenome">Costa Borba</span>
+      </h1>
+      <p class="hero__frase">Harmonização orofacial e clareamento dental, com leveza e naturalidade.</p>
+    </div>
+  </div>
+</section>

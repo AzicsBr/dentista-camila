@@ -1,0 +1,79 @@
+.sobre {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 110px);
+  padding: clamp(180px, 22vw, 300px) max(var(--margem), calc(50% - 620px)) clamp(90px, 10vw, 160px);
+  background: var(--cor-papel);
+}
+
+.sobre__foto {
+  overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
+  aspect-ratio: 837 / 904;
+  box-shadow: var(--sombra-caixa);
+}
+
+.sobre__foto img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.sobre__texto {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 560px;
+}
+
+.sobre__texto > .rotulo {
+  color: var(--cor-acento-texto);
+}
+
+.sobre__titulo {
+  font-family: var(--ff-display);
+  font-weight: 500;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.02;
+}
+
+.sobre__titulo em {
+  color: var(--cor-acento-texto);
+}
+
+.sobre__fatos {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding-block: 18px;
+  border-block: 1px solid color-mix(in srgb, var(--cor-acento) 45%, transparent);
+}
+
+.sobre__fatos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.sobre__fatos .rotulo {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--cor-tinta) 60%, transparent);
+  padding-top: 3px;
+}
+
+@media (max-width: 760px) {
+  .sobre {
+    grid-template-columns: 1fr;
+    padding-top: 170px;
+  }
+
+  .sobre__foto {
+    width: min(78vw, 360px);
+    justify-self: center;
+  }
+}
